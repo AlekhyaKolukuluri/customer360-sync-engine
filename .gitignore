@@ -1,0 +1,14 @@
+data/bronze/**
+data/silver/**
+data/gold/**
+data/quarantine/**
+.spark-warehouse/
+metastore_db/
+derby.log
+__pycache__/
+*.pyc
+.env
+.venv/
+venv/
+*.log
+.DS_Store

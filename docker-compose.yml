@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: customer360-postgres
+    environment:
+      POSTGRES_DB: customer360
+      POSTGRES_USER: de_user
+      POSTGRES_PASSWORD: de_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./sql/init_schema.sql:/docker-entrypoint-initdb.d/01_init_schema.sql
+      - ./sql/seed_data.sql:/docker-entrypoint-initdb.d/02_seed_data.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U de_user -d customer360"]
+      interval: 2s
+      timeout: 5s
+      retries: 10
+
+  pipeline:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      IN_DOCKER: 1
+    volumes:
+      - ./data:/app/data

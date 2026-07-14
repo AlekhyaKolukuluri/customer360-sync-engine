@@ -1,0 +1,18 @@
+project:
+  name: customer360-sync-engine
+  description: CDC pipeline with SCD Type 2 customer dimension history
+
+database:
+  host: localhost
+  port: 5433
+  name: customer360
+  user: de_user
+  password: de_password
+
+paths:
+  cdc_staging: data/bronze/delta/cdc_events
+  dim_customer: data/gold/delta/dim_customer_scd2
+  quarantine: data/quarantine/delta/customer_invalid
+
+spark:
+  app_name: Customer360SyncEngine
