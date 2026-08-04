@@ -137,9 +137,6 @@ PY
 | Local Delta paths | S3 + Unity Catalog |
 | Docker Postgres | RDS / Salesforce Fivetran → staging |
 
-## Resume Bullet (example)
-
-> **Customer360 Sync Engine** — Implemented CDC ingestion from a simulated CRM source into Delta Lake, applying SCD Type 2 merges for customer attribute history, idempotent processing markers, and quarantine logic for invalid records.
 
 ## Author
 
